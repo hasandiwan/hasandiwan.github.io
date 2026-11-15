@@ -44,7 +44,7 @@
 	  map = L.map('map').setView([0,0],1).locate({setView: false}).on('locationfound', function(e) {
 	      $.getJSON('https://units.d8u.us/loc').done(function(response) {
 		  $.each(response.results.sort(function(a,b) {return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)}), function(index, r) {
-		      var m = L.marker([r.latitude, r.longitude], {title: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), alt: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), icon: myIcon, opacity: ((m === response.results.sort(function(a,b){return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)}).length) ? 1.0 : 0.5)
+		      var m = L.marker([r.latitude, r.longitude], {title: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), alt: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), icon: myIcon, opacity: ((m === response.results.sort(function(a,b){return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)})[0]) ? 1.0 : 0.5)
 								  }).addTo(markers).bindPopup("I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO()).on('click', function() {
 								      $('#time').text(luxon.DateTime.fromISO(r.loggedOn, {zone: Intl.DateTimeFormat().resolvedOptions().timeZone}).toRelative());
 								      $('#distance').text(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
