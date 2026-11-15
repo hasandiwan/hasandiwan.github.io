@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Units - Account Management</title>
+    <title>Units - New User</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- FontAwesome Icons -->
@@ -32,9 +32,9 @@
         <div class="max-w-md mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
-                <span class="font-bold text-sm tracking-wider uppercase text-slate-100">UNITS // accounts manager</span>
+                <span class="font-bold text-sm tracking-wider uppercase text-slate-100">units // new user</span>
             </div>
-            <span class="text-[10px] text-slate-400 border border-slate-800 px-2 py-0.5 rounded bg-slate-950" id="version">v1.0.4</span>
+            <span class="text-[10px] text-slate-400 border border-slate-800 px-2 py-0.5 rounded bg-slate-950" id="version">v1.0.5</span>
         </div>
     </header>
 
@@ -53,7 +53,7 @@
                 </div>
                 <button onclick="fetchLinkedAccounts()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 border border-slate-700">
                     <i class="fa-solid fa-arrow-right-to-bracket text-brand-500"></i>
-                    <span>LOAD</span>
+                    <span id="phone-submit-label">LOAD</span>
                 </button>
             </div>
         </section>
@@ -118,7 +118,7 @@
         async function fetchLinkedAccounts() {
             currentUserId = document.getElementById('user-id').value.trim();
             if (!currentUserId) {
-                showStatus("Please enter a valid User Phone / ID.", "error");
+                showStatus("Please enter a valid Phone #.", "error");
                 return;
             }
 
@@ -126,7 +126,7 @@
 
             try {
                 // Endpoint calling your backend Python /bal endpoint
-                const res = await fetch(`https://units.d8u.us/bal/${currentUserId}`);
+                const res = await fetch(`https://units-helper.d8u.us/bal/${currentUserId}`);
 
                 if (!res.ok) {
                     throw new Error(`Server returned HTTP ${res.status}`);
@@ -146,7 +146,7 @@
                 // Fallback demo dataset if offline or local testing
                 console.warn("Backend request failed, loading local state:", err);
                 linkedItems = getDemoData();
-//                showStatus("Loaded state (Demo Mode)", "info");
+                showStatus("Loaded state (Demo Mode)", "info");
             }
 
             renderAccounts();
@@ -249,7 +249,7 @@
 
             try {
                 // Request a link_token from your backend API
-                const res = await fetch(`https://units.d8u.us/link/token/create`, {
+                const res = await fetch(`https://units-helper.d8u.us/link/token/create`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ number: currentUserId })
@@ -269,7 +269,7 @@
                         showStatus("Exchanging public token...", "info");
 
                         // Send public_token to your backend to exchange & save access_token
-                        await fetch('https://units.d8u.us/item/public_token/exchange', {
+                        await fetch('https://units-helper.d8u.us/item/public_token/exchange', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
@@ -325,7 +325,7 @@
             showStatus("Revoking Plaid access token...", "info");
 
             try {
-                await fetch(`https://units.d8u.us/item/remove`, {
+                await fetch(`https://units-helper.d8u.us/item/remove`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
