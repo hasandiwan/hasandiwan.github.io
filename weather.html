@@ -71,7 +71,9 @@
 	      window.open(url, '_blank', 'opener,noreferrer');
 	  });
 
-      }, (err) => console.error("Location unavailable:", err.message));
+      }, (err) => {
+	  document.write('Location access necessary');
+      })
     });
   </script>
 </body>
