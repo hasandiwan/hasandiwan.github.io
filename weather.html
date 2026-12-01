@@ -12,8 +12,7 @@
     </style>
   </head>
   <body>
-    <div>  <svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
-
+    <div><svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
 	  const ENDPOINT = "https://units.d8u.us/weather";
@@ -64,18 +63,18 @@
             <text class="temp" x="${cx}" y="340">${windText}</text>
 </g>
 `;
-document.addEventListener('click', (event) => {
-const svgTrigger = event.target.closest('svg');
-if (!svgTrigger) return;
-event.preventDefault();
-const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
-window.open(url, '_blank', 'opener,noreferrer');
-});
+	      document.addEventListener('click', (event) => {
+		  const svgTrigger = event.target.closest('svg');
+		  if (!svgTrigger) return;
+		  event.preventDefault();
+		  const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
+		  window.open(url, '_blank', 'opener,noreferrer');
+	      });
 
-}, (err) => {
-document.write('Location access necessary');
-})
-});
+	  }, (err) => {
+	      document.write('Location access necessary');
+	  })
+      });
 </script>
 </body>
 </html>
