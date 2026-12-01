@@ -1,56 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Weather Conditions</title>
-  <style>
-    html, body { margin: 0; height: 100%; }
-    body { font-family: Arial, sans-serif; background: #8ecbff; }
-    svg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: transparent; }
-    .temp { font-size: 10px; font-weight: bold; fill: #1a1a1a; text-anchor: middle; }
-    .hover-area { cursor: pointer; }
-  </style>
-</head>
-<body>
-  <div>  <svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <head>
+    <meta charset="UTF-8">
+    <title>Weather Conditions</title>
+    <style>
+      html, body { margin: 0; height: 100%; }
+      body { font-family: Arial, sans-serif; background: #8ecbff; }
+      svg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: transparent; }
+      .temp { font-size: 10px; font-weight: bold; fill: #1a1a1a; text-anchor: middle; }
+      .hover-area { cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div>  <svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const ENDPOINT = "https://units.d8u.us/weather";
-      const time = (Date.now() / 1000);
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+	  const ENDPOINT = "https://units.d8u.us/weather";
+	  const time = (Date.now() / 1000);
 
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-          const { latitude, longitude } = pos.coords;
-	  const url = `${ENDPOINT}?lat=${latitude}&lon=${longitude}`;
-	  document.title = document.title + ` at (${latitude}, ${longitude}`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          data.time = Math.floor(Date.now() / 1000 - time);
+	  navigator.geolocation.getCurrentPosition(async (pos) => {
+              const { latitude, longitude } = pos.coords;
+	      const url = `${ENDPOINT}?lat=${latitude}&lon=${longitude}`;
+	      document.title = document.title + ` at (${latitude}, ${longitude}`;
+              const res = await fetch(url);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const data = await res.json();
+              data.time = Math.floor(Date.now() / 1000 - time);
 
-          const cx = 200;
-          const svg = document.getElementById('scene');
+              const cx = 200;
+              const svg = document.getElementById('scene');
 
-          // Full tooltip text with all data
-          const tooltip = [
-              `Location: ${data.request}`,
-              `Timestamp: ${data.timestamp}`,
-              `Temperature: ${data.tempF} °F / ${data.tempC} °C`,
-              `Min: ${data.tempFmin} °F  Max: ${data.tempFmax} °F`,
-              `Humidity: ${data.humidity}%`,
-              `Cloud cover: ${data.cloudCover}%`,
-              `Wind: ${data.windSpeed} m/s from ${data.windDirection}°`,
-              `Pressure: ${data.pressure} hPa`,
-              `Time: ${data.time}`
-          ].join('\n');
+              // Full tooltip text with all data
+              const tooltip = [
+		  `Location: ${data.request}`,
+		  `Timestamp: ${data.timestamp}`,
+		  `Temperature: ${data.tempF} °F / ${data.tempC} °C`,
+		  `Min: ${data.tempFmin} °F  Max: ${data.tempFmax} °F`,
+		  `Humidity: ${data.humidity}%`,
+		  `Cloud cover: ${data.cloudCover}%`,
+		  `Wind: ${data.windSpeed} m/s from ${data.windDirection}°`,
+		  `Pressure: ${data.pressure} hPa`,
+		  `Time: ${data.time}`
+	      ].join('\n');
+	      var mph = Math.round((data.windSpeed*2.23694)*100,2)/100;
 
-          const tempText = `${data.tempF.toFixed(1)}°F / ${data.tempC.toFixed(1)}°C`;
-          const windText = `${data.windSpeed.toFixed(2)} m/s`;
+              const tempText = `${data.tempC.toFixed(1)}°C / ${data.tempF.toFixed(1)}°F`;
+              const windText = `${data.windSpeed.toFixed(2)} m/s / ${mph} mph`;
 
-          const iconSize = 220;
-          const iconTop = 50;
+              const iconSize = 220;
+              const iconTop = 50;
 
-          svg.innerHTML = `
+              svg.innerHTML = `
           <text class="temp" x="${cx}" y="36">${tempText}</text>
 
           <g class="hover-area" opacity="${data.humidity / 100}">
@@ -61,20 +62,20 @@
           <g class="hover-area" transform="rotate(${data.windDirection} ${cx} 335)">
             <title>${tooltip}</title>
             <text class="temp" x="${cx}" y="340">${windText}</text>
-          </g>
-        `;
-	  document.addEventListener('click', (event) => {
-	      const svgTrigger = event.target.closest('svg');
-	      if (!svgTrigger) return;
-	      event.preventDefault();
-	      const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
-	      window.open(url, '_blank', 'opener,noreferrer');
-	  });
+</g>
+`;
+document.addEventListener('click', (event) => {
+const svgTrigger = event.target.closest('svg');
+if (!svgTrigger) return;
+event.preventDefault();
+const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
+window.open(url, '_blank', 'opener,noreferrer');
+});
 
-      }, (err) => {
-	  document.write('Location access necessary');
-      })
-    });
-  </script>
+}, (err) => {
+document.write('Location access necessary');
+})
+});
+</script>
 </body>
 </html>
