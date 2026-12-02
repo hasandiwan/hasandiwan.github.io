@@ -62,8 +62,8 @@
           <g class="hover-area" transform="rotate(${data.windDirection/2} ${cx} 335)">
             <title>${tooltip}</title>
             <text class="temp" x="${cx}" y="340">${windText}</text>
-</g>
-`;
+          </g>
+        `;
 	      document.addEventListener('click', (event) => {
 		  const svgTrigger = event.target.closest('svg');
 		  if (!svgTrigger) return;
@@ -71,11 +71,8 @@
 		  const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
 		  window.open(url, '_blank', 'opener,noreferrer');
 	      });
-
-	  }, (err) => {
-	      document.write('Location access necessary');
-	  })
+	  }, (err) => console.error("Location unavailable:", err.message));
       });
-</script>
-</body>
+    </script>
+  </body>
 </html>
