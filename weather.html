@@ -21,7 +21,7 @@
 	  navigator.geolocation.getCurrentPosition(async (pos) => {
               const { latitude, longitude } = pos.coords;
 	      const url = `${ENDPOINT}?lat=${latitude}&lon=${longitude}`;
-	      document.title = document.title + ` at (${latitude}, ${longitude}`;
+	      document.title = `Weather at (${latitude}, ${longitude}`;
               const res = await fetch(url);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               const data = await res.json();
@@ -29,7 +29,7 @@
 
               const cx = 200;
               const svg = document.getElementById('scene');
-
+	      data.windSpeedMPH = 2.23694*data.windSpeed;
               // Full tooltip text with all data
               const tooltip = [
 		  `Location: ${data.request}`,
@@ -38,14 +38,13 @@
 		  `Min: ${data.tempFmin} °F  Max: ${data.tempFmax} °F`,
 		  `Humidity: ${data.humidity}%`,
 		  `Cloud cover: ${data.cloudCover}%`,
-		  `Wind: ${data.windSpeed} m/s from ${data.windDirection}°`,
+		  `Wind: ${data.windSpeed} m/s / ${data.windSpeedMPH} mph, from (${data.windDirection}/2) °`,
 		  `Pressure: ${data.pressure} hPa`,
 		  `Time: ${data.time}`
-	      ].join('\n');
-	      var mph = Math.round((data.windSpeed*2.23694)*100,2)/100;
+              ].join('\n');
 
-              const tempText = `${data.tempC.toFixed(1)}°C / ${data.tempF.toFixed(1)}°F`;
-              const windText = `${data.windSpeed.toFixed(2)} m/s / ${mph} mph`;
+              const tempText = `${data.tempF.toFixed(1)}°F / ${data.tempC.toFixed(1)}°C`;
+              const windText = `${data.windSpeed.toFixed(2)} m/s / ${data.windSpeedMPH.toFixed(2)} mph`;
 
               const iconSize = 220;
               const iconTop = 50;
