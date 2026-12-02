@@ -50,14 +50,16 @@
               const iconTop = 50;
 
               svg.innerHTML = `
-          <text class="temp" x="${cx}" y="36">${tempText}</text>
+          <g class="hover-area"  transform="rotate(${((data.humidity / 100) * 180) - 90} ${cx} 36)">
+            <text class="temp" x="${cx}" y="36" text-anchor="middle" dominant-baseline="middle">${tempText}</text>
+          </g>
 
-          <g class="hover-area" opacity="${data.humidity / 100}">
+          <g class="hover-area">
             <title>${tooltip}</title>
             <image href="${data.conditions}" x="${cx - iconSize / 2}" y="${iconTop}" width="${iconSize}" height="${iconSize}"/>
           </g>
 
-          <g class="hover-area" transform="rotate(${data.windDirection} ${cx} 335)">
+          <g class="hover-area" transform="rotate(${data.windDirection/2} ${cx} 335)">
             <title>${tooltip}</title>
             <text class="temp" x="${cx}" y="340">${windText}</text>
 </g>
