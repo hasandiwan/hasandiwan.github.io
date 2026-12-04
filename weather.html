@@ -60,7 +60,7 @@
 
           <g class="hover-area" transform="rotate(${data.windDirection/2} ${cx} 335)">
             <title>${tooltip}</title>
-            <text class="temp" x="${cx}" y="340">${windText}</text>
+            <text class="temp" x="${cx}" y="340" fill="rgb(0% ${100-data.cloudCover}% 0%)">${windText}</text>
           </g>
         `;
 	      document.addEventListener('click', (event) => {
