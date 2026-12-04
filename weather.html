@@ -50,7 +50,7 @@
 
               svg.innerHTML = `
           <g class="hover-area"  transform="rotate(${((data.humidity / 100) * 180) - 90} ${cx} 36)">
-            <text class="temp" x="${cx}" y="36" text-anchor="middle" dominant-baseline="middle">${tempText}</text>
+            <text class="temp" x="${cx}" y="36" text-anchor="middle" dominant-baseline="middle" fill="rgb(${data.humidity}% 0% 0%)">${tempText}</text>
           </g>
 
           <g class="hover-area">
