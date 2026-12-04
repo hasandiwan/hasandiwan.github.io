@@ -15,12 +15,11 @@
     <div><svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-	  const ENDPOINT = "https://units.d8u.us/weather";
 	  const time = (Date.now() / 1000);
 
 	  navigator.geolocation.getCurrentPosition(async (pos) => {
               const { latitude, longitude } = pos.coords;
-	      const url = `${ENDPOINT}?lat=${latitude}&lon=${longitude}`;
+	      const url = `https://units.d8u.us/weather?lat=${latitude}&lon=${longitude}`;
 	      document.title = `Weather at (${latitude}, ${longitude}`;
               const res = await fetch(url);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
