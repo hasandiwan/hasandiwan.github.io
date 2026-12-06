@@ -9,9 +9,11 @@
       svg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: transparent; }
       .temp { font-size: 10px; font-weight: bold; fill: #1a1a1a; text-anchor: middle; }
       .hover-area { cursor: pointer; }
+      #header { font-size: 52px; font-weight: bold; text-decoration: underline; width: fit-content; margin-inline: auto;}
     </style>
   </head>
   <body>
+    <div id="header"></div>
     <div><svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -20,12 +22,14 @@
 	  navigator.geolocation.getCurrentPosition(async (pos) => {
               const { latitude, longitude } = pos.coords;
 	      const url = `https://units.d8u.us/weather?lat=${latitude}&lon=${longitude}`;
+	      const url2 = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
+
 	      document.title = `Weather at (${latitude}, ${longitude}`;
+	      document.getElementById('header').innerHTML = `Weather at (<a href="${url2}">${latitude.toFixed(2)}, ${longitude.toFixed(2)}</a>)`;
               const res = await fetch(url);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               const data = await res.json();
               data.time = Math.floor(Date.now() / 1000 - time);
-
               const cx = 200;
               const svg = document.getElementById('scene');
 	      data.windSpeedMPH = 2.23694*data.windSpeed;
@@ -63,12 +67,12 @@
             <text class="temp" x="${cx}" y="340" fill="rgb(0% ${100-data.cloudCover}% 0%)">${windText}</text>
           </g>
         `;
+
 	      document.addEventListener('click', (event) => {
 		  const svgTrigger = event.target.closest('svg');
 		  if (!svgTrigger) return;
 		  event.preventDefault();
-		  const url = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
-		  window.open(url, '_blank', 'opener,noreferrer');
+
 	      });
 	  }, (err) => console.error("Location unavailable:", err.message));
       });
