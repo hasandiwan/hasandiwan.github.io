@@ -32,8 +32,10 @@
               data.time = Math.floor(Date.now() / 1000 - time);
               const cx = 200;
               const svg = document.getElementById('scene');
-	      data.windSpeedMPH = 2.23694*data.windSpeed;
-              // Full tooltip text with all data
+
+	      data.windSpeedMPH = Number.parseFloat(2.23694*data.windSpeed).toFixed(2);
+	      const windDirectionNormalised = data.windDirection/2;
+	      // Full tooltip text with all data
               const tooltip = [
 		  `Location: ${data.request}`,
 		  `Timestamp: ${data.timestamp}`,
