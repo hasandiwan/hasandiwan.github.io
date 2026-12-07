@@ -43,32 +43,31 @@
 		  `Min: ${data.tempFmin} °F  Max: ${data.tempFmax} °F`,
 		  `Humidity: ${data.humidity}%`,
 		  `Cloud cover: ${data.cloudCover}%`,
-		  `Wind: ${data.windSpeed} m/s / ${data.windSpeedMPH} mph, from (${data.windDirection}/2) °`,
+		  `Wind: ${data.windSpeed} m/s / ${data.windSpeedMPH} mph, from ${windDirectionNormalised} °`,
 		  `Pressure: ${data.pressure} hPa`,
 		  `Time: Loaded in ${data.time} timeticks`
               ].join('\n');
-
               const tempText = `${data.tempF.toFixed(1)}°F / ${data.tempC.toFixed(1)}°C`;
-              const windText = `${data.windSpeedMPH.toFixed(2)} mph / ${data.windSpeed.toFixed(2)} m/s`;
-
-              const iconSize = 220;
-              const iconTop = 50;
-
+              const windText = `${data.windSpeedMPH} mph / ${data.windSpeed.toFixed(2)} m/s`;
               svg.innerHTML = `
-          <g class="hover-area"  transform="rotate(${((data.humidity / 100) * 180) - 90} ${cx} 36)">
-            <text class="temp" x="${cx}" y="36" text-anchor="middle" dominant-baseline="middle" fill="rgb(${data.humidity}% 0% 0%)">${tempText}</text>
+          <g class="hover-area" transform="rotate(${((data.humidity / 100) * 180) - 90} ${cx} 36)">
+            <text class="temp" x="${cx}" y="36" text-anchor="middle" dominant-baseline="middle">${tempText}</text>
           </g>
 
           <g class="hover-area">
             <title>${tooltip}</title>
-            <image href="${data.conditions}" x="${cx - iconSize / 2}" y="${iconTop}" width="${iconSize}" height="${iconSize}"/>
+            <image href="${data.conditions}" x="${cx - 220 / 2}" y="30" width="220" height="220"/>
           </g>
 
           <g class="hover-area" transform="rotate(${data.windDirection/2} ${cx} 335)">
             <title>${tooltip}</title>
-            <text class="temp" x="${cx}" y="340" fill="rgb(0% ${100-data.cloudCover}% 0%)">${windText}</text>
+            <text class="temp" x="${cx}" y="340" fill="rgb(0 ${255-255*data.cloudCover/255} 0)">${windText}</text>
           </g>
         `;
+	      const red = Math.round(((255-data.humidity) * 255) / 100);
+	      document.querySelectorAll("svg text.temp")[0].style.setProperty("fill", `rgb(${red}, 0, 0)`, "important");
+
+
 
 	      document.addEventListener('click', (event) => {
 		  const svgTrigger = event.target.closest('svg');
