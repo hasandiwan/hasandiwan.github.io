@@ -66,9 +66,6 @@
         `;
 	      const red = Math.round(((255-data.humidity) * 255) / 100);
 	      document.querySelectorAll("svg text.temp")[0].style.setProperty("fill", `rgb(${red}, 0, 0)`, "important");
-
-
-
 	      document.addEventListener('click', (event) => {
 		  const svgTrigger = event.target.closest('svg');
 		  if (!svgTrigger) return;
