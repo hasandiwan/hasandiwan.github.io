@@ -6,15 +6,15 @@
     <style>
       html, body { margin: 0; height: 100%; }
       body { font-family: Arial, sans-serif; background: #fff; }
-      svg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: transparent; }
+      svg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: transparent; pointer-events: none;}
       .temp { font-size: 10px; font-weight: bold; fill: #1a1a1a; text-anchor: middle; }
       .hover-area { cursor: pointer; }
-      #header { font-size: 52px; font-weight: bold; text-decoration: underline; width: fit-content; margin-inline: auto;}
+      #header { font-size: 52px; font-weight: bold; text-decoration: underline; width: fit-content; margin-inline: auto; top: 0; position: fixed; left: 25%;}
     </style>
   </head>
   <body>
     <div id="header"></div>
-    <div><svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <svg id="scene" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet"></svg>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
 	  const time = (Date.now() / 1000);
