@@ -25,7 +25,7 @@
 	      const url2 = `https://www.openstreetmap.org/#map=17/${latitude}/${longitude}`;
 
 	      document.title = `Weather at (${latitude}, ${longitude}`;
-	      document.getElementById('header').innerHTML = `Weather at (<a href="${url2}">${latitude.toFixed(2)}, ${longitude.toFixed(2)}</a>)`;
+	      document.getElementById('header').innerHTML = `Weather at (<a href="${url2}" target="_blank">${latitude.toFixed(2)}, ${longitude.toFixed(2)}</a>)`;
               const res = await fetch(url);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               const data = await res.json();
