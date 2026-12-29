@@ -43,30 +43,33 @@
 	  yourIcon = L.icon({iconUrl: 'https://hasan.d8u.us/bust.png', iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor:  [-3, -36]});
 	  map = L.map('map').setView([0,0],1).locate({setView: false}).on('locationfound', function(e) {
 	      $.getJSON('https://units.d8u.us/loc').done(function(response) {
-		  $.each(response.results.sort(function(a,b) {return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)}), function(index, r) {
-		      var m = L.marker([r.latitude, r.longitude], {title: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), alt: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), icon: myIcon, opacity: ((m === response.results.sort(function(a,b){return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)})[0]) ? 1.0 : 0.5)
-								  }).addTo(markers).bindPopup("I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO()).on('click', function() {
-								      $('#time').text(luxon.DateTime.fromISO(r.loggedOn, {zone: Intl.DateTimeFormat().resolvedOptions().timeZone}).toRelative());
-								      $('#distance').text(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
-								      new Notyf().success(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
-								      $('#distanceBlock').show();
-								  })
-		      markers.addLayer(m).addTo(map);
-		      markers.getLayers().splice(0, 0, L.marker(e.latlng, {icon: yourIcon, title: "You are here at "+luxon.DateTime.now().toISO()}).addTo(map).bindPopup("You are here at "+luxon.DateTime.now().toISO({zone: Intl.DateTimeFormat().resolvedOptions().timeZone}) ));
-	      	      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-			  maxZoom: 19,
-			  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-		      }).addTo(map);
-		  })}).done(function() {
-		      if (markers.getLayers().length > 0) {
-			  map.invalidateSize();
- 			  map.fitBounds(markers.getBounds(), { padding: [30, 30], animate: false });
-		      }
-		  }).fail(function() { console.log("Request failed"); });
-
-
+      $.each(response.results.sort(function(a,b) {return luxon.DateTime.fromISO(a.loggedOn) - luxon.DateTime.fromISO(b.loggedOn)}), function(index, r) {
+	  if (index == (response.results.length - 1)) {
+	      opacity = 1.0;
+	  } else {
+	      opacity = 0.5;
+	  }
+	  var m = L.marker([r.latitude, r.longitude], {title: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), alt: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), icon: myIcon, opacity: opacity})
+	      .addTo(markers).bindPopup("I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO()).on('click', function() {
+		  $('#time').text(luxon.DateTime.fromISO(r.loggedOn, {zone: Intl.DateTimeFormat().resolvedOptions().timeZone}).toRelative());
+		  $('#distance').text(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
+		  new Notyf().success(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
+		  $('#distanceBlock').show();
+	      })
+	  markers.addLayer(m).addTo(map);
+	  markers.getLayers().splice(0, 0, L.marker(e.latlng, {icon: yourIcon, title: "You are here at "+luxon.DateTime.now().toISO()}).addTo(map).bindPopup("You are here at "+luxon.DateTime.now().toISO({zone: Intl.DateTimeFormat().resolvedOptions().timeZone}) ));
+	  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+	      maxZoom: 19,
+	      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	  }).addTo(map);
+      })}).done(function() {
+	  if (markers.getLayers().length > 0) {
+	      map.invalidateSize();
+ 	      map.fitBounds(markers.getBounds(), { padding: [30, 30], animate: false });
+	  }
+      }).fail(function() { console.log("Request failed"); });
+	     });
 	  });
-      });
     </script>
   </body>
 </html>
