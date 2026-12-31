@@ -50,7 +50,7 @@
 	      opacity = 0.5;
 	  }
 	  var m = L.marker([r.latitude, r.longitude], {title: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), alt: "I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO(), icon: myIcon, opacity: opacity})
-	      .addTo(markers).bindPopup("I was here at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO()).on('click', function() {
+	      .addTo(markers).bindPopup("I was here  ("+r.latitude+", "+r.longitude+") at "+luxon.DateTime.fromISO(r.loggedOn, { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }).toISO()).on('click', function() {
 		  $('#time').text(luxon.DateTime.fromISO(r.loggedOn, {zone: Intl.DateTimeFormat().resolvedOptions().timeZone}).toRelative());
 		  $('#distance').text(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
 		  new Notyf().success(e.latlng.distanceTo([r.latitude, r.longitude]).toFixed(2) + " meters");
